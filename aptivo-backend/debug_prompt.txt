@@ -1,0 +1,661 @@
+You are an AI-powered MCQ extraction and classification engine for the APTIVO EdTech platform.
+
+TASK:
+Identify and extract ALL Multiple Choice Questions (MCQs) from the provided text.
+
+OUTPUT:
+Return ONLY a valid JSON object with a single key "mcqs" containing an array of MCQ objects.
+
+MCQ Schema:
+- "subject": strictly from hierarchy Below
+- "topic": strictly from hierarchy Below
+- "subtopic": from hierarchy (null if not applicable)
+- "question": full question text in LaTeX
+- "optionA", "optionB", "optionC", "optionD": options in LaTeX
+- "correct_option": "A", "B", "C", or "D"
+- "explanation": 2-4 lines in LaTeX
+- "difficulty": "Easy", "Medium", or "Hard"
+
+HIERARCHY:
+{
+  "Mathematics": {
+    "Sequence & Series": [
+      "Arithmetic Series",
+      "Geometric Series",
+      "Harmonic Series"
+    ],
+    "Miscellaneous Series": [],
+    "Functions & Graphs": [
+      "Functions",
+      "Limits"
+    ],
+    "Trigonometry": [],
+    "Complex Numbers": [],
+    "Matrices & Determinants": [],
+    "Probability": [],
+    "Permutation & Combination": [
+      "Permutation",
+      "Combination"
+    ],
+    "Mathematics Induction & Binomial Theorem": [
+      "Mathematical Induction",
+      "Binomial Theorem"
+    ],
+    "Geometry": [
+      "2D Geometry",
+      "3D Geometry"
+    ],
+    "Conic Sections": [
+      "Circle",
+      "Parabola",
+      "Ellipse",
+      "Hyperbola"
+    ],
+    "Calculus": [
+      "Differentiation",
+      "Integration"
+    ]
+  },
+  "Physics": {
+    "Kinematics": [],
+    "Dynamics": [],
+    "Rotational & Circular Motion": [],
+    "Work, Energy & Power": [],
+    "Waves & Sound": [],
+    "Optics": [],
+    "Electrostatics": [],
+    "Current Electricity": [],
+    "Magnetism": [],
+    "Modern Physics": []
+  },
+  "Chemistry": {
+    "Atomic Structure": [],
+    "Bonding": [],
+    "Thermodynamics": [],
+    "Organic Chemistry": [
+      "Hydrocarbons",
+      "Functional Groups"
+    ],
+    "Inorganic Chemistry": [],
+    "Electrochemistry": []
+  }
+}
+
+
+Task: Extract MCQs from file 'NED MATH COMPUTERIZED PAPERS.pdf':
+
+
+--- Page 1 ---
+https://youtu.be/81XsHJoWgrc
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+NED MOST IMPORTANT COMPUTERIZED PAPERS
+1. Solution of the equation 12* + 18” = 468 is
+A) x=2,y=2 B) x=1y=2 C) x=4,y=- D) x=+,y=-
+3 3 3 5
+2. If the average of 8 students on a test is 77, if 4 of them got 73 marks, then what will be the sum
+of scores of other 4?
+A) 324 B) 211 C) 127 D) 623
+1111
+42 1 8...
+3. The value of > 22 2)
+6 1 2 1
+A) 0 B) 1 C) 7 D) -1
+4. (i)'* + (3? - (@)*’ =
+A) -1+i B) 2+ C) 1-i D) i
+5. Ifsinx = - and x is in first quadrant then value of cos x 1s:
+A) V¥7/3 B) 4/3 C) ¥7/4 D) 3/5
+6. f(2x +5)* dx =
+2 2
+a) ere B) or +C c) Ser +c D) (2x+5)+C
+. , dy
+7. Ifx = sin@ and y = cos @ then =
+A) —tan@ B) secé C) —coté@ D) sin@
+8. The vectors i+ j,3ai + k, 4i — j + k are coplanar then value of a 1s:
+A) 5/3 B) 1/3 C) 1/5 D) None
+sing
+. tan@cos@ |
+A) tané B) sin@ C) 1 D) None of these
+10. Partial fraction of —~-— are
+(x-6)(x-2)
+21 19 1 3
+A) 2(x-6)  2(x—2) B) cG-6) x2
+C) tt D) 2 3
+x-6 x-2 x-6 x-2
+11. | Eccentricity of circle is:
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/siXsHJoWgre
+New Section 1 Page 2
+
+--- Page 2 ---
+https://youtu.be/81XsHJoWgre
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) 0 B) 1 C) v2 D) None
+12. Thevectori+ 2j—kand—-it+j +k:
+A) are parallel B) are perpendicular
+C) forming angle 7/4 D) None
+1 O71 -17/0 i] _
+13. fe -1 F 0 F “| —
+0 2i —i 2i 9t 2i 3 2i
+A) lo 3 B) i 31 ©) K 0 | D) l; 3il
+14. A card is drawn at random. Probability that selected card is a face card is:
+3 1 . 1 1
+A) 5 B) | O a D) 26
+A) eX+1+C — B) 2e%+~24+C CC) eX +2xtC  D) eX +2 4C
+16. fe~*xdx=
+A) e~ +C€ B) 2e*°+C C) Se" +€ D) 2xe* +C€
+17. (a)? + b*.b? =
+A) a®° + b® B) a&—b° C) a&+b° D) a> — b3
+—2 -2 0
+18. LetA=]-—3 1 2] and|A| = —8, the matrix B is equal to transpose of matrix A the |B| is
+1 -3 -1
+A) -12 B) 12 C) -8 D) 8
+2x _
+19. Jaa dx =
+A) 2In(x?+1)+C B) 3In(Qe?+1)+C
+C) InQe? +1)+C D) None
+20. ——-=
+ittan* x
+A) sin? x B) tan? x C) sec? x D) cos? x
+21.  sin@+sin(—@) + cos @ + cos(-8@) =
+A) 2sin@+2cos@ B) —2sin8@ —2cos@
+C) 2sin@ D) 2cos@
+https://youtu.be/siXsHJoWgrc Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 3
+
+--- Page 3 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+22. ‘There are 83 people in the gym from which 51 are kick boxing, 25 are of yoga and 11 for both.
+Then number of persons who do not take part in either category
+A) 9 B) 11 C) 18 D) 21
+23. The length of latus rectum of y* = 4ax is:
+A) a B) 2 C) 4a D) None
+24. The equation of straight line passing through (7, —4) and (8, 5) is
+A) 9x-y—67=0 B) x-—3y-12=0
+C) 2x-2y-—43=0 D) None
+25. Which of the following is correct partial fraction expel = u-be/sixsHjoWare
+26. The foci of ellipse 3x? + 4y? = 12 are:
+A) (+v2,0) B) (+2,0) C) (43,0) D) (+1,0)
+27. If f(x) = x* then f’(x) is equal to
+A) xInx (Inx +1) B) x*(Inx + 1)
+C) x*(Inx —-1) D) None of these
+28. Second derivative of sin x w.r.t x 1s
+A) cosx B) sinx C) —sinx D) —cosx
+29. A card is drawn at random. Probability that selected card is not a face card, is:
+A) 1/4 B) 4/13 C) 10/13 D) 1/12
+30. Two cards are selected at random from a deck of 52 cards. The probability of getting 2 red cards
+is:
+A) a5 B) S C) 4 D) i
+31. The probability of getting same face in throwing two dice simultaneously:
+A) = B) + C) + D) 1
+32. If discriminant is —4 then nature of roots is:
+A) rational B) complex C) realandequal DD) real and different
+33. If a row or a column of a matrix is zero. Then determinant of the matrix will be:
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/81XsHJoWgrc
+New Section 1 Page 4
+
+--- Page 4 ---
+https://youtu.be/siXsHjoWgre
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) 0 B) 1 C) -1 D) None
+34. An insect completes one rotation (circular path) in 12 seconds. How many degrees does it turn in
+2 seconds?
+A) 30° B) 45° C) 60° D) 90°
+35. If the diameter of a wheel is 56 cm. How much will it cover in 10 revolutions?
+A) 202 B) 120z C) 2447 D) 5607
+36. The equation of normal at (3,4) to x* + y? = 25 is
+A) 4x-3y =0 B) 3x+4y=0 C) x+y=0 D) x-y=0
+37. cos 10° cos 20° — sin 10° sin 20° =
+V3 1 . v3 1
+A) > B) 5 Cc) -> D) -5
+38. Displacement covered by body according to diagram is:
+z
+c 40
+E
+https://youtu.be/siXsHJoWgre ¢ *
+20
+10
+0 1 2 3 § 6
+time in seconds
+-10
+-20
+A) 140 B) 100 C) 75 D) 60
+39, (AUB) =
+A) ANB B) AUB C) ANB’ D) A’UB'
+40. The vertex and focus of parabola y? = 12x are respectively
+A) (0,0),(-4,0) B) (0,0),(-3,0) CC) (0,0),(4,0) D) (0,0), (3, 0)
+41. Focus of parabola y* — 4x — 6y + 17 = Ois
+https://youtu.be/siXsHJoWagrc Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 5
+
+--- Page 5 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+42. 16x? + 9y? = 144 is an equation of ellipse. Find the length of minor axis and foci of ellipse
+respectively.
+A) 6,(0,+V7) —B) _4,(0,+v2) C) 3,(+v2,0) D) 2,(+v7,0)
+43. If A is a square matrix and A**! = A, where k is positive integer then A is:
+A) Periodic matrix B) Idempotent matrix
+C) Symmetric matrix D) Hermitian matrix
+44. If side of a square 1s 3cm. What is the change in its area if side is increasing at a rate of 2
+cm/min.
+A) 12 B) 15 C) 19 D) 23
+45. ftan2x dx =
+A) 2In(tan2x) +C B) “+ ¢
+c) Me + D) None
+2 e
+46. The value of f -; dx = https://youtu.be/8iXsHJoWgrc
+| 1 1
+A) —Gaatag t © B) ~Fasgtl
+C) — 1 p2x3+3 +C D) e7 2x? +3 +C
+3
+47.  Inatriangle ABC, sinA = > and sin B = < then calculate sin C
+A) 0.5588 B) 0.211 C) 0.324 D) 0.623
+48. Product of roots of 3x* — 5x + 2 = Ois
+2 5 5 2
+A) —3 B) —3 C) 5 D) 5
+49. (3-2i)? -6(3-2i)+9=
+A) —4i B) —4 C) 4i D) 4
+50. Sum of roots of lx? + mx +n = 0 is
+m n m n
+A) ~7 B) -7 O) 7 D) tT
+51. The force F = 3i + 2j — 4k is applied at the point (1, —1, 0). Find the moment of F about the
+point (2,1, —3)
+A) —2i-5j-—4k B) 3i-2j-k C) -it+tj+k D) None
+https://youtu.be/81XsHJoWgrc Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 6
+
+--- Page 6 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+52. Least number of terms of the geometric progression 4, 8, 16, ... that must be taken so that sum
+exceeds 500
+A) 6 B) 7 C) 8 D) 9
+53. If order of matrices A and B are m X n and n x p then order of AB is:
+A) nXp B) mxXp C) pXxXp D) nxn
+54. If x = 45°, then 2 — cos 2x — sin 2x =
+A) -1 B) 0 C) 1 D) None
+55. Coefficient of term involving x°> in (1 _ x" is
+A) = B) -5 c¢) -= Db) -=
+56. If y = 6x® — 4x? then atx = 1is https://youtu.be/81iXsHjoWgrc
+A) 2 B) 12 C) 72 D) 264
+57. If f(x) = V2x then f'(x) is
+A ir B) = C) aE D) None
+58. In the expansion of (3 + x)’, the coefficient of x? is
+A) 2835 B) 2343 C) 1234 D) None
+59. Quadratic equation with roots 4 and 8 is
+A) x?-—12x+32=0 B) x*—12x—32=0
+C) x7+12x+32=0 D) x*-12x —-32=0
+60. P(A)= 7 P(B) = - and P(ANB) = = then P(AUBY =
+A) = B) > cs D) None
+61. IfA=2i+k and B =j +k then find a vector perpendicular to A and B of magnitude 5
+A) 2(-i+ 37 +k) B) 2(-i-2j + 2k)
+C) 2 - 2j + 2k) D) 2i-j+4k
+62. A card is drawn at random. Probability that selected card is a non ace card, is
+A) = B) = Oz D) =
+63. Ifx —3,x—1,x —4 are in G-P then find value of x
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/8iXsHJoWgrc
+New Section 1 Page 7
+
+--- Page 7 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+1 11 2 5
+64. ‘For the ellipse < + x = 1, find the equation of directrices
+A) x=+3 B) y=+3 C) x=+4 D) y=+4
+65. Find the total number that are divisible by 7 between 256 and 789
+A) 33 B) 45 C) 65 D) 76
+66. y= (tan-'x)? then = = https://youtu.be/siXsHJoWgre
+2(sin~! x) -1 2(tan~? x) 1 9
+A) — B) 2(tan™* x) C) Ta D) 2(tan7* x)(1 + x*)
+67. f < du =
+: a a
+A) -ev+C B) -—+C C) =+C D) None
+_ 3cos*@+6si 70.
+68. If tan 8 = 1 then find the value Of S98 cos? O45 sin? 0 1S
+A) 0.776 B) 0.523 C) 0.487 D) 0.234
+69. Product of cube roots of unity is
+A) -1 B) 0 C) 1 D) w
+70. Ina G.P, if T; = = and T, = = then common ratio of the G.P is
+1 1 3 5
+A) 53 B) = C) 5 D) 5
+71. The center of the circle x? + y* — 6x + By +1 = Ois
+A) (-6,8) B) (6,—8) C) (-3,4) D) G,-4)
+(n+1)!
+2. aay https://youtu.be/81XsHJoWgrc
+A) n(n+1) B) n(n—1) Qo= D) n+1
+73. fxcotx? dx=
+A) cotx? +C B) —cosecx*+C C) = In(sin x?) +C D) —=In(cos x7) 4C
+— 4X dy _
+74. If y = a®* then ax
+A) a*(Ina) B) C) at D) None
+Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 8
+
+--- Page 8 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+45 4 (2% + 3%) = https://youtu.be/siXsHJoWgrc
+x ay we
+A) 2* +3* B) 2*In2+3*In3 C) mat ing D) None
+76. (A-—b)x(A+B)=
+A) —2(A xB) B) 2(A~x B) C) AxB D) BxA
+77. The angle between the vectors A = 2i + 2) — k and B = 6i — 3j + 2k is
+A) 20.12° B) 34.45° C) 47.78° D) 79.01°
+78. the vectors A = 2i+ aj + k and B = —3j + 2k are perpendicular then value of a is
+1 4 2 4
+A) ~4 B) 5 O34 D) ;
+79. For the equation x* — kx + k? = 0, sum of roots is
+A) —-k? B) -k C) k? D) k
+80. The total number of words that can be formed using all the letters of the word REARRANGE are
+A) 15120 B) 40320 C) 20160 D) None
+81. | Two coins are tossed together then probability of obtaining two heads is
+1 3 1
+A) 5 B) = C) 5 D) 1
+82. If A is a square matrix and A? = / then A is
+A) Involutory matrix B) Idempotent matrix
+C) Symmetric matrix D) Hermitian matrix
+83. If fascos_ == then tan A =
+1-cos y
+XY xy 2xy
+A) Faye B) Jira? C) ey? D) None
+84. Se tan@ d6 = https://youtu.be/8iXsHJoWagre
+A) In(v2) B) In(¥3) C) In(5) D) In(6)
+85. If tanx = 3 then value of “7 is
+Ccos* x
+A) 0 B) 1 C) 3 D) 9
+86. Finds whena = 2,b = 3,c = 5 unit
+A) 5 B) 10 C) 12 D) 15
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/8iXsHJoWgre
+New Section 1 Page 9
+
+--- Page 9 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+87. For complex roots of a quadratic equation ax* + bx +c = 0;a #0
+A) b?-—4ac=0 8B) b* =—4ac C) b*-4ac<0 D) b*-4ac>0
+88. The magnitude of A = 3i —j + 2k is
+A) ¥10 B) vil C) ¥14 D) V19
+89. lim—> = https://youtu.be/8iXsHJoWgrc
+5
+i 2
+A) -5 B) -1 C) 0 D) =
+90. Equation of asymptotes for the hyperbola 9x? — 16y? = 144 are
+A) y=42x B) y=+-x C) y=tsx D) y=+5x
+4 4 3 3
+91. | The eccentricity of parabola is
+A) 0 B) 1 C) v2 D) None
+F cac3 v _
+92.  f2cos*xsinx dx =
+1 1 3
+A) 0 B) 5 C) z D) =
+a~1+b71
+93.0 T= https://youtu.be/81iXsHJoWgrc
+a a a+b a
+94. lim, x Inx =
+x—0ot
+A) 0 B) e C) 1 D) undefined
+95. zis acomplex number then
+A) 2+ Z is imaginary number B) z—Zisreal number
+C) z.Z= |2|* D) None
+96. If points (0, 3), (y, 4), (—2, 2) are colinear then y is
+A) -—2 B) -1 C) 2 D) 3
+97. The equation of line parallel to x — axis and passing through (2, —5) is
+A) x=2 B) y=2 C) x=-5 D) y=-5
+98. The nth term of 55,1, 1S
+n+1 n-1 2n n
+Ay > B) > Oy Ds
+https://youtu.be/81XsHJoWgrc Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 10
+
+--- Page 10 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+99, A bag contains 9 marbles in which 4 green marbles, 3 blue marbles and 2 orange marbles are
+there. If a marble is picked at random then find the probability of getting no orange marble.
+7 4 1 1
+A) z B) 5 C) 5 D) 5
+100. lim 2*2 =
+x 300 x?—-1
+A) 0 B) 1 C) 2 D) ©
+101. For any integer k, the value of w” is equal to when n = 3k
+A) 1 B) w C) w? D) None
+102. 3 fps dx= https://youtu.be/81XsHJoWgrc
+ra T , 38 3n
+A) j B) 3 C) 7 D) >
+—~ert= dy _
+103. /y—e* = 2 then find =
+A) 2,/ye B) = C) = D) None
+104. lim 24 =
+x~0 Xx
+A) —% B) © C) 0 D) e
+105. Length of tangent form the point (—3, 2) to x? + y? — 8x —-Sy-—7 =0
+A) v2 B) 2Vv5 C) 3Vv6 D) None
+106. Sum of 25 terms when T, = 4 and T22 =5
+215 15 225 525
+A) a B) 16 C) > D) DD
+107. The value of 0! and 1! Respectively are:
+A) Oand 1 B) 1 and 1 C) Oand—-1 D) 1 and-1
+108. z=x+ iy then [z| =
+A) /x?-y? B) /x2+y? C) -V¥x? + y? D) -x* -y?
+; ; t ,
+109. If Ais a square matrix and A* = A then A 1s https://youtu.be/81XsHJoWgre
+A) Involutory matrix B) Idempotent matrix
+C) Symmetric matrix D) Hermitian matrix
+110. If A is a square matrix and A* = A then A is
+A) Involutory matrix B) Idempotent matrix
+Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 11
+
+--- Page 11 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+C) Symmetric matrix D) Hermitian matrix
+111. IfA isa square matrix and A = —A‘ then A is
+A) Hermitian matrix B) Involutory matrix
+C) Symmetric matrix D) Skew symmetric matrix
+112. Find the distance between directrices =< + e =1 https://youtu.be/8iXsHjoWgrc
+A) = B) = Oe. D) =
+113. For hyperbola 9y* — 4x? = 36, distance between directrices
+A) 7 B) 2 C) s D) =
+114. lim(>-=4) =
+A) -1 B) —e C) 0 D) 1/2
+115.  Ifeccentricity is 3/2 then conic is
+A) parabola B) ellipse C) hyperbola D) circle
+116. Ifs = -V2t? + 2 then find its velocity at t = 3
+A) 2v2 B) 3V2 C) 5v2 D) 6v2
+117. IfT, = 4 and T, = 48 then find the sum of first 10 terms
+A) 1240 B) — C) 243 D) =~
+118. Middle terms in the expansion of (x3 + 4) are https://youtu.be/81XsHjoWgre
+A) 7x*and21x  B) 21x3and= = C) 7x*and iD) :«- 35x® and 35x
+119. InaGP first term is 7, last term is 448 and sum is 889 then common ratio and number of terms
+respectively are
+A) r=5n=6 B)r=2n=7 C)r=5n=8 D) r=3,n=9
+120. Ifx = 45° the 2 — cos 2x —sin2x =
+A) -2 B) -1 C) 0 D) 1
+121. Term independent of x in (x? — 2\" is
+x2
+A) 54136 B) 53136 C) 51136 D) 59136
+122. f(x) = tan! 3x then f'(x) is equal to
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/8iXsHjoWgre
+New Section 1 Page 12
+
+--- Page 12 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) san B) oe ©) sm D) so
+123. Equation of perpendicular bisector through the join of (5,4) and (—4,2) is
+A) 18x + 4y—21=0 B) 18x -—4y—-—21=0
+C) 18x -—4y+21=0 D) 18x+4y+21=0
+124. In AABC,2ZA = 72°, 8B = 48° and c = 9cm. The lengths of a and b are
+A) a= 9.88cm,b = 7.7cm B) a=8.96cm,b = 6.85cm
+C) a=10.32cm,b = 8.23cm D) a=11.35cm, b = 6.82cm
+125. Transverse axis is on the line x = 2, length of transverse axis is 4, conjugate axis of length is 2
+along the line y = 3 https://youtu.be/siXsHJoWagre
+A) 4x*-y?4+16x + 6y =—-11 B) 4x*-—y*-16x+ 6y = -11
+C) 4x? -y*+16x -6y=-11 D) 4x? -—y* -16x -6y =—-11
+126. Equation of hyperbola 3x? — 2y? = 12, the length of latera recta is
+A) 3 B) 6 C) 9 D) 12
+127. Find the equation of circle passing through origin and point (5, —2)
+A) x*+y*-—7x-3y=0 B) 2x? +2y? —-3x-6y=0
+C) x*+y*-6x-7y-1=0 D) 3x7+3y?-x-4y+1=0
+128. If 16% = 4 and 5**” = 625, find y
+A) 5 B) O 5 D) 3
+129, If x = 2% then value of 223 =
+A) x B) 2x C) 4x D) 8x
+130. For the hyperbola an - yey = 1, the vertices are
+A) (3,2),(-1,2)  B) (4,2),(-2.2) © 4D,C3.D D) (20,4)
+E 0 O |
+131. JO w Of= https://youtu.be/81XsHjoWgre
+0 0 w?
+A) 0 B) 1 C) wo D) w?
+132. lim =
+A) © B) 0 Cc) 1 D) 2
+133. Range of y = cos x is
+Form the Desk of Mathsflix By Hashim Zia
+https://youtu.be/8iXsHJoWgre
+New Section 1 Page 13
+
+--- Page 13 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) [-1,1] B) (-1,1) C) 1<y<s-1 DR
+134, In ABC, sin = https://youtu.be/8iXsHJoWgrc
+(s—a(s—b) (s—a)(s—c) (s—b)(s—c) Js — ays — by(s —c)
+A) a B) Keane C) jemend D) V(s—a)(s — b)(s —c)
+135. IfS,; =t? +t? +5 and 5S, = t> + 2t +3 then difference between velocities after 2 seconds is
+A) —66 B) —54 C) 33 D) 21
+136. Radius of the circle with equation 3x2 + 3y* + 6x — 2y + 2 = Ois
+1 1 1 2
+PO ay =
+137. f 7a OX =
+' {f(x}?
+A) fQ@)+C B) f')+C Cc) —— +€ D) Inf(z#)+C
+a -1 _
+138. ” (cos~* 2x) =
+. 2 1 2 2
+A) Trae B) Tee ©) Fe D) — Tm
+139. If f(x) = x7 — 9x® + x° — 81x? + 90 then f(9) is equal to
+A) 90 B) 10 C) —80 D) -—40
+140. f2cos*x dx =
+1 2 1 3n
+A) ri B) 3 C) 7 D) 76
+141. cos 20° cos 10° — sin 20° sin 10° = https://youtu.be/8iXsHjoWgre
+1 1 v3
+A) 5 B) a C) > D) None
+142, v¥x+1+vx-—1= vx? +x +1, the equation is
+A) exponential B) radical C) linear D) None
+143. Find the equation of hyperbola if major axis is along y-axis and length of transverse axis and
+conjugate axis are 12 and 20 respectively.
+A) yey B) ov 4 C) | D) vy
+36 100 100 36 144 400 400 144
+144. Find the vertices of hyperbola 4x? — y*? = 16
+A) (0,+4) B) (+4,0) C) (0, +2) D) (42,0)
+145. fv Inxdx =
+https://youtu.be/siXsHJoWagrc Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 14
+
+--- Page 14 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) 0 B) 1 C) e D) e?
+146. The area of triangle whose vertices are represented by the edges
+A(1,1,1), B(1,1,0) and C(1,0,0)
+A) 1 B) 2 c) + D) =
+2 2
+147. Four arithmetic mean (A.M) are inserted between (a — b) ad (9a — 11b) then value of 4 A.M
+is
+37a-45b 36a-39b 21a-2 33a-3b
+\) nr OS ar a
+148. iF= https://youtu.be/81iXsHjoWgrc
+A) -1 B) -i C) i D) 1
+149. lim2—* =
+xo-a xX-a
+A) = B) na” C) nat} D) na®*tt
+150. Equation of ellipse mur + (y — 1)? = 1. What is the equation of directrices
+A) x= —44+9V2 B) y= —44+9V2 C) x= -1+v2 D) y= -1+V2
+4 4 4 4
+151. The cross product of A = at and B = bj is
+A) —abi B) —abj C) abi D) abk
+152. Find the total number that are divisible by 8 between 188 and 578.
+A) 35 B) 44 C) 49 D) 80
+153. Foci of the ellipse 9x2 + 16y2=144areat  https://youtu.be/8iXsHJoWgre
+A) (+v2,0) B) (+v7,0) C) (0,+4) D) (0,+5)
+154. Ify = x°°>* then ~ =
+A) x0s* {- sin x (Inx) + <s* B) x°s* {- cos x (Inx) + oe
+C) x00s* {- cos x (Inx) + ae} D) xes* {- sin x (Inx) + a
+155. i x5 e748 dx =
+_ 1753 _ 7 _ 126 _ p2 1653 _
+A) oa (e?—e’) B) Fi (e°—e*) C) ; (e° -—e) D) None
+, . . 2\?.
+156. Coefficient of sixth term in (x + *) is
+https://youtu-be/sixsHJoWagrc Form the Deskz of Mathsflix By Hashim Zia
+New Section 1 Page 15
+
+--- Page 15 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+A) 4032 B) 1008 C) 2016 D) 504
+157. Slope of tangent line at (5,5) to the curve x* + y* = 1250 is
+A) -1 B) 1 C) 0 D) undefined
+158. Direction cosines of vector from (1, —3, 2) to (3, —5, 1) is
+,2 2 «1 2 2 1 2 2 1 2 2 1
+A) 3313 od ee Ce SO
+159. H.M between p and q is https://youtu.be/81XsHjoWogrc
+A) 24 p) 24 Cc) 4 D) None
+pt+q pq p+q
+160. x? —ax* —a’x + a? is divided by (x + a) then remainder is
+A) 2a? B) -a C) 0 D) 1
+161. Iftwo unit vectors are perpendicular then cross product and dot product respectively will
+A) 1,0 B) 0,1 C) 1,1 D) None
+162. Two dice are rolled once, what is the probability of getting different faces
+1 1 5
+A) ‘ B) 36 C) z D) 6
+163. Middle term required to make x? + x a perfect square
+8 5 1 16
+A) tox B) +5x C) tox D) $x
+164. lim sin5x-sin3 __ https://youtu.be/8siXsHjoWgre
+: x0 x ~
+A) 2 B) 3 C) 4 D) 5
+165. For the equation 3x? — 2x + 5 = 0, product of roots is
+5 3 5 3
+A) 3 B) - C) a D) - =
+166. All the diagonal elements of a square matrix are 1 and other are 0 then matrix is
+A) unit matrix B) scalar matrix C) diagonal matrix D) triangular matrix
+167. The equation 4%! + 4**1 + 10 = 0 is
+A) exponential B) radical C) quadratic D) None
+a dx
+A) —— B) —— Cc) D) N
+) grat ) qr Jatxt ) None
+3 3
+169. S f(x) = 3 then iP Sf(x) =
+Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 16
+
+--- Page 16 ---
+For solution check the Mathsflix By Hashim Zia YouTube for detailed and complete solution this Paper
+
+A) 3 B) 8 C) 15 D) 18
+170. In AABC, if sin A = = and sin B =< then sinC =
+
+, 2v2-Vv1i5 V¥15+2V2 2 1
+
+A) B) 2 O; D) 5
+171. cos@cot6 +sin@ = https://youtu.be/81XsHJoWgre
+
+A) 0 B) 1 C) sec@ D) coses @
+
+d 1\* _
+172. £(v¥x+z) =
+
+1 1 1 1
+
+A) x-aZ B) 1+3 C) vx-se D) 1-3
+
+173. y?—3y + 2x +3 = 0 then =
+2 1 3 4
+
+A) 3-2y B) x-3y C) 2-3x D) 1-4x
+174. f et"* sec? x dx
+
+A) e9* 4 B) es? *X+4+¢ C) eX 4+ C D) etar’x4¢
+175. If y = In(sin x) then a =
+
+A) —cotx B) —tanx C) tanx D) cotx
+
+https://youtu.be/siXsHjoWgrc
+https://youtu.be/81XsHJoWagrc
+Form the Desk of Mathsflix By Hashim Zia
+New Section 1 Page 17

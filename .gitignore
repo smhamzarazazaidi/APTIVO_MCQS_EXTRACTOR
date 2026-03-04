@@ -1,0 +1,28 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Data/Uploads
+aptivo-backend/uploads/
+uploads/
+*.pdf
+dump_text.txt
+pdf_text.txt
+raw_extracted_text.txt
+*.log
+
+# Tesseract
+t/

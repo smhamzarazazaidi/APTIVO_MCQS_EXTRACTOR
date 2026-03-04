@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+google-generativeai
+pdfplumber
+pytesseract
+pillow
+opencv-python
+python-docx
+pandas
+openpyxl
+python-jose
+python-dotenv
