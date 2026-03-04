@@ -8,8 +8,9 @@ import re
 import asyncio
 import google.generativeai as genai
 
-# Hardcode the key so it always works regardless of .env loading issues on Windows
-HARDCODED_KEY = "AIzaSyDlNKKV1cU7lfJ95DWZ9OBdW3ObGHU0e3k"
+from dotenv import load_dotenv
+
+load_dotenv()
 
 HIERARCHY_TEXT = """
 Mathematics: Sequence & Series (Arithmetic, Geometric, Harmonic), Calculus (Limits, Differentiation, Integration),
@@ -68,55 +69,107 @@ TEXT TO PROCESS:
         result = robust_json_parser(response.text)
         return result
     except Exception as e:
+        err_str = str(e).lower()
+        # If it's a permission or quota issue, raise it so sem_extract can rotate keys
+        if "403" in err_str or "429" in err_str or "permission" in err_str or "leaked" in err_str:
+            raise e
+            
         print(f"    ! Chunk JSON mode failed ({str(e)[:60]}), retrying as text...")
         try:
             response = model.generate_content(prompt)
             return robust_json_parser(response.text)
         except Exception as e2:
-            print(f"    ! Chunk fully failed: {str(e2)[:60]}")
+            print(f"    ! Chunk fully failed: {type(e2).__name__}: {str(e2)}")
             return []
 
 
 async def process_mcqs_with_ai(raw_text: str, filename: str, api_key: str = None) -> list:
-    """High-accuracy pipeline: Chunks text, processes via Gemini, returns sorted results."""
-    
-    # Use hardcoded key directly (bypasses all .env encoding issues on Windows)
-    current_key = HARDCODED_KEY
-    
-    # Allow override if a valid key is passed
+    """High-accuracy pipeline: Chunks text, processes via Gemini with Key Rotation."""
+    load_dotenv(override=True)
+    # 1. Get Key Pool
+    env_keys = os.environ.get("API_KEY_POOL", "").split(",")
+    primary_key = os.environ.get("GEMINI_API_KEY")
+    pool = [k.strip() for k in env_keys if k.strip()]
+    if primary_key and primary_key.strip() not in pool:
+        pool.insert(0, primary_key.strip())
+        
     if api_key and api_key not in ("local", "", None):
-        current_key = api_key.strip()
+        pool = [api_key.strip()] # Override with user key if provided
 
-    genai.configure(api_key=current_key)
-    model = genai.GenerativeModel("gemini-2.5-flash")
+    if not pool:
+        raise ValueError("No GEMINI_API_KEYs found in environment!")
 
-    # Split raw text by page markers from extractor
+    # 2. Split raw text by page markers
     raw_pages = re.split(r'--- Page \d+ ---', raw_text)
     pages = [p.strip() for p in raw_pages if len(p.strip()) > 30]
-
     if not pages:
         pages = [raw_text.strip()]
 
     all_mcqs = []
-    batch_size = 2  # 2 pages per AI call — best balance of accuracy vs speed
-
+    batch_size = 2 
     total_batches = (len(pages) + batch_size - 1) // batch_size
-    print(f"--- AI Phase: {len(pages)} pages | {total_batches} batches ---")
+    
+    # Concurrency control: 1 per key to be safe, up to 5 total
+    max_concurrency = min(len(pool), 5)
+    semaphore = asyncio.Semaphore(max_concurrency)
 
+    # Blacklist for dead/leaked keys
+    dead_keys = set()
+    
+    async def sem_extract(batch_text, batch_idx):
+        async with semaphore:
+            # Filter pool for active keys
+            active_pool = [k for k in pool if k not in dead_keys]
+            if not active_pool:
+                print(f"    !! Batch {batch_idx}: No active keys left!")
+                return []
+                
+            # Key rotation on active pool
+            key_idx = (batch_idx - 1) % len(active_pool)
+            current_key = active_pool[key_idx]
+            
+            print(f"DEBUG: Batch {batch_idx} using Key ending in {current_key[-4:]}")
+            genai.configure(api_key=current_key)
+            
+            # Exact model names from list_models output
+            models_to_try = [
+                "gemini-flash-latest",
+                "gemini-2.0-flash-lite",
+                "gemini-pro-latest"
+            ]
+            
+            for model_name in models_to_try:
+                try:
+                    model = genai.GenerativeModel(model_name)
+                    res = await extract_chunk(model, batch_text)
+                    if res and len(res) > 0:
+                        print(f"    ✓ Batch {batch_idx} SUCCESS with {model_name}")
+                        return res
+                except Exception as e:
+                    err_str = str(e)
+                    if "leaked" in err_str.lower() or "403" in err_str:
+                        print(f"    ! Key {current_key[-4:]} appears dead/leaked. Blacklisting.")
+                        dead_keys.add(current_key)
+                        # Try next available key
+                        return await sem_extract(batch_text, batch_idx)
+                    print(f"    ! Batch {batch_idx} trial with {model_name} failed: {err_str[:60]}")
+                    continue
+            
+            return []
+
+    print(f"--- AI Phase: {len(pages)} pages | {total_batches} batches (Rotation Enabled) ---")
+
+    tasks = []
     for i in range(0, len(pages), batch_size):
         batch_text = "\n\n".join(pages[i:i + batch_size])
         batch_num = (i // batch_size) + 1
-        print(f"  > Processing batch {batch_num}/{total_batches}...")
+        tasks.append(sem_extract(batch_text, batch_num))
 
-        results = await extract_chunk(model, batch_text)
-
-        if results:
-            print(f"    + Extracted {len(results)} MCQs from batch {batch_num}.")
-            all_mcqs.extend(results)
-        else:
-            print(f"    ! No MCQs detected in batch {batch_num}.")
-
-        await asyncio.sleep(0.5)  # Avoid rate limiting
+    results_list = await asyncio.gather(*tasks)
+    
+    for r in results_list:
+        if r:
+            all_mcqs.extend(r)
 
     print(f"--- AI Phase Done: {len(all_mcqs)} total MCQs ---")
     return all_mcqs

@@ -35,29 +35,52 @@ def preprocess_for_ocr(pil_img: Image.Image) -> Image.Image:
     
     return Image.fromarray(img)
 
+import concurrent.futures
+
+def process_single_page(args):
+    """Worker function for parallel OCR."""
+    i, page_img = args
+    processed_img = preprocess_for_ocr(page_img)
+    
+    # Standard Autodetect (PSM 3)
+    page_text = pytesseract.image_to_string(processed_img, config="--psm 3")
+    
+    if not page_text.strip():
+        # Fallback to sparse text detection if page seems empty
+        page_text = pytesseract.image_to_string(processed_img, config="--psm 11")
+    
+    return i, page_text
+
 def extract_from_pdf(path: str) -> str:
-    """Deep visual scan for PDF pages to ensure mathematical integrity."""
+    """Deep visual scan for PDF pages to ensure mathematical integrity (Parallelized)."""
     full_text = ""
     print(f"--- [APTIVO] Reading File Logic: {os.path.basename(path)} ---")
     
     try:
         with pdfplumber.open(path) as pdf:
             total_pages = len(pdf.pages)
+            print(f"  > Found {total_pages} pages. Preparing for parallel scan...")
+            
+            # Prepare images in main thread (pdfplumber objects aren't thread-safe for many ops)
+            pages_data = []
             for i, page in enumerate(pdf.pages):
-                print(f"  > Scanning Visual Layer (Page {i+1}/{total_pages})...")
-                
-                # Use high-res 300DPI to capture math symbols and superscripts
                 img_obj = page.to_image(resolution=300).original
-                processed_img = preprocess_for_ocr(img_obj)
-                
-                # Standard Autodetect (PSM 3)
-                page_text = pytesseract.image_to_string(processed_img, config="--psm 3")
-                
-                if not page_text.strip():
-                    # Fallback to sparse text detection if page seems empty
-                    print(f"    ! Page {i+1} sparse, running secondary scan...")
-                    page_text = pytesseract.image_to_string(processed_img, config="--psm 11")
-                
+                pages_data.append((i, img_obj))
+            
+            # Use ThreadPoolExecutor for parallel OCR 
+            # (Tesseract runs as an external process, so Threads work well to bypass GIL)
+            max_workers = min(os.cpu_count() or 4, 8) # Cap at 8 workers to avoid thrashing
+            results = []
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+                # Map preserves order sometimes, but we'll sort anyway for safety
+                futures = [executor.submit(process_single_page, p) for p in pages_data]
+                for future in concurrent.futures.as_completed(futures):
+                    results.append(future.result())
+            
+            # Sort by page index
+            results.sort(key=lambda x: x[0])
+            
+            for i, page_text in results:
                 full_text += f"\n--- Page {i+1} ---\n{page_text}"
                 
         print(f"--- Extraction Stage Finished: {len(full_text)} characters scanned ---")
